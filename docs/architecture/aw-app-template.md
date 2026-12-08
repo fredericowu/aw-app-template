@@ -3,7 +3,7 @@ repo: architecture
 path: docs/architecture/aw-app-template.md
 source: generated
 edited: false
-checksum: sha256:2259a3b2150cf9ba71866c3bb419964597c1e758b9a8457e4616f6e93ede5e51
+checksum: sha256:ebd6d4d430e498dbc84339a471ba6cf1412475c526a1468517ee245117c89226
 ---
 # App Template
 
@@ -24,7 +24,7 @@ _none exposed_
 ### The same sub-app serves in both modes, under the same prefix
 - Given an app generated from this template must run integrated (mounted by the runtime behind the IdentityGuard) and standalone (mounted by itself, with no guard)
 - When both paths call the same factory (repos/aw-app-template/template_app/routes.py::build_routes:48, used by plugin.py via ctx.routes.register and by __main__.py in its own mounting)
-- Then every declared path is relative (/hello, /ws/echo) and both modes expose an identical /api/apps/aw-app-template/..., so client code and documentation use a single form. If the standalone mode mounted under its own prefix, every example in the template would be right in one mode and wrong in the other, and whoever generates a new app would inherit the divergence without noticing. The in-process WebSocket lives at /ws/&lt;name&gt; inside the sub-app: the root /ws/* is reserved for the core's control sockets
+- Then every declared path is relative (/template, /ws/echo) and both modes expose an identical /api/apps/aw-app-template/..., so client code and documentation use a single form. If the standalone mode mounted under its own prefix, every example in the template would be right in one mode and wrong in the other, and whoever generates a new app would inherit the divergence without noticing. The in-process WebSocket lives at /ws/&lt;name&gt; inside the sub-app: the root /ws/* is reserved for the core's control sockets
 - intended_status: `not_implemented` · derived health: `not_implemented`
 - tests: `repos/aw-app-template/tests/test_routes.py` (passing), `repos/aw-app-template/tests/test_standalone.py` (passing)
 
@@ -38,6 +38,6 @@ _none exposed_
 ### The standalone mode boots without the built UI, and gets stricter when it exists
 - Given a fresh checkout where nobody ran `npm run build`, and therefore ui/dist/ does not exist
 - When the standalone app is mounted and exercised (repos/aw-app-template/template_app/__main__.py::build_standalone_app, via repos/aw-app-template/tests/test_standalone.py::test_standalone_app_boots_and_mounts_api:22)
-- Then the API responds at /api/apps/&lt;slug&gt;/hello regardless, and the assertion on the HTML served at the root only comes into play when ui/dist/ actually exists (test_standalone_serves_ui_dist_when_built:29). A template whose test requires a build breaks on the first clone, which is exactly the moment it needs to work. The cost is real and worth naming: in a checkout without a build, coverage of the static mount is zero and the test passes anyway, with a silent return
+- Then the API responds at /api/apps/&lt;slug&gt;/template regardless, and the assertion on the HTML served at the root only comes into play when ui/dist/ actually exists (test_standalone_serves_ui_dist_when_built:30). A template whose test requires a build breaks on the first clone, which is exactly the moment it needs to work. The cost is real and worth naming: in a checkout without a build, coverage of the static mount is zero and the test passes anyway, with a silent return
 - intended_status: `not_implemented` · derived health: `not_implemented`
 - tests: `repos/aw-app-template/tests/test_standalone.py` (passing)
