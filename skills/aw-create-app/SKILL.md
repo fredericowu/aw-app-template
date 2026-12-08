@@ -211,6 +211,15 @@ sync.
 
 - **`windows`** — declarative windows opened from the app's card. Each:
   `{ "id": "myapp.main", "title": "...", "body": { "type": "declarative", "spec": "windows/main.json" } }`.
+  **Open in new window (on by default).** Core adds an "Open in new window"
+  titlebar button to a window whose resolved spec is exactly ONE widget, an
+  `iframe` whose `src` is under `/api/apps/<your-id>/`. Mixed windows (markdown
+  plus an iframe panel), form-only windows, `component` windows and iframes to
+  external URLs get no button. Adding a second widget to such a window removes
+  it. To opt every window of your app out, set
+  `"window_chrome": { "open_in_new_window": false }` in `contributes`
+  (must be a real boolean; the marketplace schema rejects typos). An already
+  open window keeps its old snapshot, so a change shows on the next open.
 - **`nav`** — OPTIONAL top-bar buttons. `section: "workspace"` → Workspace menu.
   **Omit nav for normal apps** — every installed app already appears as a card
   in the **Apps grid** (the launcher reads `GET /api/apps`); nav is only for
