@@ -105,15 +105,16 @@ for focused panels.
 
 ## Open in new window (titlebar action)
 
-Every app window gets a generic **Open in new window** titlebar button by
-default, with no manifest change. Core decides and stamps each window in
-`GET /api/apps/-/contributions` with `open_in_new_window`:
+Eligible declarative windows get a generic **Open in new window** titlebar
+button by default, with no manifest change. Core reports eligibility through
+the `open_in_new_window` field it stamps on each window in
+`GET /api/apps/-/contributions`:
 
 | Stamp | Meaning |
 |---|---|
 | `{"path": "/api/apps/<id>/..."}` | eligible, the SPA shows the button |
 | `false` | the app opted out, no button on any of its windows |
-| absent | no standalone page (or an older core), no button |
+| absent | the generic button is hidden (no standalone page, or an older core). Managed apps retain their built-in pop-out |
 
 **Eligible** means a `declarative` window whose resolved spec (after
 `${config.x}` expansion) holds exactly one widget in total, of type `iframe`,
