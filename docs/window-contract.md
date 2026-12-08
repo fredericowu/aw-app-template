@@ -102,3 +102,32 @@ The runtime inlines `body.spec` as `body.spec_data` in
 `GET /api/apps/-/contributions`; the frontend renders that data. New apps
 should prefer `managed_app` for full app surfaces and keep declarative specs
 for focused panels.
+
+## Open in new window (titlebar action)
+
+Every app window gets a generic **Open in new window** titlebar button by
+default, with no manifest change. Core decides and stamps each window in
+`GET /api/apps/-/contributions` with `open_in_new_window`:
+
+| Stamp | Meaning |
+|---|---|
+| `{"path": "/api/apps/<id>/..."}` | eligible, the SPA shows the button |
+| `false` | the app opted out, no button on any of its windows |
+| absent | no standalone page (or an older core), no button |
+
+**Eligible** means a `declarative` window whose resolved spec (after
+`${config.x}` expansion) holds exactly one widget in total, of type `iframe`,
+whose `src` is a path under `/api/apps/<owning app id>/`. Mixed windows,
+form/markdown-only windows, `component` windows and external iframe URLs are
+not eligible. The SPA re-checks origin and the owner's prefix before opening.
+
+**Opt out** for the whole app:
+
+```jsonc
+"contributes": {
+  "window_chrome": { "open_in_new_window": false }
+}
+```
+
+The value must be a boolean (the string `"false"` is rejected). `managed_app`
+windows keep their own pop-out button; the opt-out hides it too.
