@@ -204,6 +204,13 @@ on:
   #   gh api repos/tekflox/aw-app-template/actions/workflows \
   #     --jq '.workflows[].name'
   # rather than trusting the filename.
+  #
+  # List EVERY workflow that produces a merge-gating check on pull requests
+  # (e.g. Test AND Build if both exist), not just one. If a gating workflow is
+  # missing here, the merge attempt runs when only the listed ones finish, logs
+  # `not merging yet — still running: X`, and nothing retries it when X
+  # completes, so a green PR is left unmerged (aw-app-kb PR #17). Renaming any
+  # listed workflow silently breaks the trigger too.
   workflow_run:
     workflows: ["Test"]
     types: [completed]
